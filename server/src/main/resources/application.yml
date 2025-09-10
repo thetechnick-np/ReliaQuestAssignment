@@ -1,0 +1,33 @@
+logging.level.com.reliaquest: DEBUG
+spring.application.name: mock-employee-api
+server:
+  port: 8112
+  compression:
+    enabled: true
+mock.employees.max: 50
+
+# Rate limiting configuration
+app:
+  rate-limit:
+    enabled: true
+    management:
+      enabled: true  # Enable rate limiting management endpoints
+    global:
+      capacity: 20
+      refill-tokens: 20
+      refill-period: PT1M  # 1 minute
+      enabled: true
+      error-message: "Global rate limit exceeded. Please try again later."
+    endpoints:
+      "/api/v1/employee/**":
+        capacity: 10
+        refill-tokens: 10
+        refill-period: PT1M
+        enabled: true
+        error-message: "Employee API rate limit exceeded. Please try again later."
+      "/api/v1/employee":
+        capacity: 15
+        refill-tokens: 15
+        refill-period: PT1M
+        enabled: true
+        error-message: "Employee list API rate limit exceeded."
